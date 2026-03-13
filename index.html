@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chúc mừng Valentine Trắng yêu của anh 💖</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@600&display=swap"
+        rel="stylesheet">
+
+    <meta name="description" content="Chúc mừng Valentine Trắng yêu của anh nhó. Anh yêu bé yêu của anh nhiều 💖">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe6f0, #fff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 600px;
+            animation: fadeIn 1.5s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 38px;
+            color: #ff4d88;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #ff4d88;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background: #ff1a66;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d88;
+            font-size: 20px;
+            animation: floatUp linear forwards;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #ff4d88;
+            font-weight: 600;
+            animation: fadeIn 1s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>🌷Happy White Valentine Day🌷</h1>
+        <p>
+            Cảm ơn em vì đã xuất hiện trong cuộc đời anh.
+            <br /><br />
+            Nhân dịp 14/3 anh chúc công chúa của anh có một ngày Valentine thật ý nghĩa
+            <br /><br />
+            Chúc cho công chúa của anh luôn vui vẻ, mỉm cười thật tươi, luôn là bông hoa rực rỡ và tỏa sáng nhất của anh.
+            <br /><br />
+            Anh mong rằng hôm nay, cũng
+            như những ngày sau này, em luôn có những lí do để cười và cảm nhận được rằng có anh luôn ở bên và yêu thương
+            em
+        </p>
+
+        <button onclick="showMessage()">Nhấn vào đây 💌</button>
+
+        <div id="loveMessage" class="message hidden">
+            Anh thật sự rất thương em ❤️<br />
+            Chúc cho chúng ta luôn vui vẻ, hiểu và yêu thương nhau nhiều hơn <br />
+            Mong rằng chúng ta sẽ còn cùng nhau thật lâu nữa.
+        </div>
+    </div>
+
+    <script>
+        function showMessage() {
+            document.getElementById('loveMessage').classList.remove('hidden');
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+            heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+
+</html>
